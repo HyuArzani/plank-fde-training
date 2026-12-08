@@ -1,15 +1,8 @@
-import { env } from "@/lib/env";
+import { getHealth } from "@/lib/health";
 
 export async function GET() {
-  return Response.json(
-    {
-      status: "ok",
-      environment: env.environment,
-      timestamp: new Date().toISOString(),
-    },
-    {
-      status: 200,
-      headers: { "cache-control": "no-store" },
-    },
-  );
+  return Response.json(getHealth(), {
+    status: 200,
+    headers: { "cache-control": "no-store" },
+  });
 }

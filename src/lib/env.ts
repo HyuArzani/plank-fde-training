@@ -25,5 +25,6 @@ function parseEnvironment(): Environment {
 }
 
 export const env = {
+  appName: process.env.APP_NAME ?? "WorkBot",
   environment: parseEnvironment(),
 } as const;
