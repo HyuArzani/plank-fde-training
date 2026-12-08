@@ -70,9 +70,10 @@ browser APIs. Keep the directive on the smallest component that needs it and
 pass data down from the server rather than making a parent a Client
 Component.
 
-**Environment variables are read in one place.** `src/lib/env.ts` is the
+**Environment variables are read in one place.** `src/lib/config.ts` is the
 single source of truth: it is the only module that touches `process.env`,
 validates the variables when first imported so bad configuration fails at
-startup, and exports the typed `env` object everything else imports. Add new
-variables by extending it — never read `process.env` elsewhere. `APP_ENV`
-names the deployment environment and falls back to `NODE_ENV`.
+startup, and exports the typed `config` object everything else imports. Add
+new variables by extending it — never read `process.env` elsewhere. The
+deployment environment comes from `VERCEL_ENV` and the commit from
+`VERCEL_GIT_COMMIT_SHA`, both with local-development fallbacks.
