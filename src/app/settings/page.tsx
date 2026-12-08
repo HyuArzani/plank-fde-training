@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
@@ -9,6 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { config } from "@/lib/config";
+import type { Environment } from "@/lib/config";
 import { getHealth } from "@/lib/health";
 
 export const metadata: Metadata = {
@@ -19,6 +21,16 @@ export const metadata: Metadata = {
 // The page is informational and must work without client-side JavaScript, so
 // it blocks on the request instead of streaming the values into a fallback.
 export const instant = false;
+
+/** Production stands out; the lesser environments read as secondary. */
+const ENVIRONMENT_VARIANT: Record<
+  Environment,
+  "default" | "secondary" | "outline"
+> = {
+  production: "default",
+  preview: "secondary",
+  development: "outline",
+};
 
 function Row({
   label,
@@ -54,9 +66,9 @@ export default async function SettingsPage() {
           <dl className="-my-4">
             <Row label="Application">{config.appName}</Row>
             <Row label="Environment">
-              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
+              <Badge variant={ENVIRONMENT_VARIANT[config.environment]}>
                 {config.environment}
-              </span>
+              </Badge>
             </Row>
             <Row label="Deployment status">
               <span className="inline-flex items-center gap-2">
@@ -68,9 +80,9 @@ export default async function SettingsPage() {
               </span>
             </Row>
             <Row label="Deployment commit">
-              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                {health.commit}
-              </span>
+              <code className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
+                {config.commit}
+              </code>
             </Row>
             <Row label="Last checked">
               <time dateTime={checkedAt} className="font-mono text-xs">
