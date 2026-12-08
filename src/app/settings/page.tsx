@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { env } from "@/lib/env";
+import { config } from "@/lib/config";
 import { getHealth } from "@/lib/health";
 
 export const metadata: Metadata = {
@@ -39,6 +39,7 @@ export default async function SettingsPage() {
   // Report the running deployment, not the one that built the page.
   await connection();
   const health = getHealth();
+  const checkedAt = new Date().toISOString();
 
   return (
     <main className="flex flex-1 justify-center bg-background px-4 py-12 sm:px-6 sm:py-16">
@@ -51,10 +52,10 @@ export default async function SettingsPage() {
         </CardHeader>
         <CardContent>
           <dl className="-my-4">
-            <Row label="Application">{env.appName}</Row>
+            <Row label="Application">{config.appName}</Row>
             <Row label="Environment">
               <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                {health.environment}
+                {config.environment}
               </span>
             </Row>
             <Row label="Deployment status">
@@ -66,9 +67,14 @@ export default async function SettingsPage() {
                 {health.status === "ok" ? "Operational" : "Degraded"}
               </span>
             </Row>
+            <Row label="Deployment commit">
+              <span className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
+                {health.commit}
+              </span>
+            </Row>
             <Row label="Last checked">
-              <time dateTime={health.timestamp} className="font-mono text-xs">
-                {health.timestamp}
+              <time dateTime={checkedAt} className="font-mono text-xs">
+                {checkedAt}
               </time>
             </Row>
           </dl>
