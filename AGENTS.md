@@ -70,8 +70,9 @@ browser APIs. Keep the directive on the smallest component that needs it and
 pass data down from the server rather than making a parent a Client
 Component.
 
-**Environment variables are read in one place.** All `process.env` access
-belongs in a single module (`src/lib/env.ts`) that validates the variables at
-import time and exports a typed object; everything else imports from it.
-_Not implemented yet_ — create that module with the first variable the
-project needs, and do not scatter `process.env` reads through the codebase.
+**Environment variables are read in one place.** `src/lib/env.ts` is the
+single source of truth: it is the only module that touches `process.env`,
+validates the variables when first imported so bad configuration fails at
+startup, and exports the typed `env` object everything else imports. Add new
+variables by extending it — never read `process.env` elsewhere. `APP_ENV`
+names the deployment environment and falls back to `NODE_ENV`.
